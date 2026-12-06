@@ -1,0 +1,95 @@
+{
+  "training_rows": 5700,
+  "original_rows": 5000,
+  "added_rows": 700,
+  "added_categories": {
+    "anatomy_health": 6,
+    "animals_plants": 4,
+    "astronomy": 6,
+    "biology": 7,
+    "brainstorming": 72,
+    "chemistry": 6,
+    "classification": 26,
+    "closed_qa": 30,
+    "computer_science": 6,
+    "creative_writing": 58,
+    "economics_finance": 6,
+    "environmental_science": 6,
+    "everyday_phenomena": 6,
+    "general_qa": 229,
+    "geography": 6,
+    "information_extraction": 17,
+    "instruction_following": 4,
+    "inventions_discoveries": 3,
+    "literature_art_culture": 6,
+    "logic": 1,
+    "mathematics": 6,
+    "open_qa": 123,
+    "philosophy_psychology": 6,
+    "physics": 7,
+    "politics_governance": 6,
+    "reading_comprehension": 5,
+    "reasoning": 6,
+    "summarization": 30,
+    "world_history": 6
+  },
+  "distinct_three_word_openings": 456,
+  "all_sha256": "9e3b4174093966bfe4dff20d973b058463c25070ae3430f4431f84b26ee8ee56",
+  "base_checks": {
+    "rows": 5000,
+    "sources": {
+      "Dolly": 50,
+      "GSM8K": 2100,
+      "project-authored": 448,
+      "SQuAD": 2402
+    },
+    "categories": {
+      "brainstorming": 9,
+      "classification": 11,
+      "general_qa": 5,
+      "open_qa": 24,
+      "creative_writing": 1,
+      "worked_math": 2100,
+      "python": 448,
+      "reading_comprehension": 2402
+    },
+    "splits": {
+      "train": {
+        "total": 4000,
+        "sources": {
+          "SQuAD": 1982,
+          "GSM8K": 1680,
+          "project-authored": 298,
+          "Dolly": 40
+        }
+      },
+      "validation": {
+        "total": 500,
+        "sources": {
+          "SQuAD": 210,
+          "GSM8K": 210,
+          "project-authored": 75,
+          "Dolly": 5
+        }
+      },
+      "test": {
+        "total": 500,
+        "sources": {
+          "SQuAD": 210,
+          "GSM8K": 210,
+          "project-authored": 75,
+          "Dolly": 5
+        }
+      }
+    },
+    "screening_counts": {
+      "math annotation failed exact recalculation": 85
+    },
+    "pilot_edits": 8,
+    "input_sha256": {
+      "gsm-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "squad-train.json": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955"
+    }
+  },
+  "audit": "audit.json"
+}

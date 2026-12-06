@@ -65,3 +65,28 @@ wandb/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Hugging Face training checkpoints
+checkpoint-*/
+optimizer.pt
+scheduler.pt
+rng_state*.pth
+
+# ML experiment tracking
+lightning_logs/
+mlruns/
+tensorboard/
+
+# Quantized model formats
+*.ggml
+*.tflite
+
+# Local Hugging Face credentials
+.huggingface/
+
+# Temporary and backup files
+*.bak
+*.temp
+
+# Local Python tooling
+.python-version
