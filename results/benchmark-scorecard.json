@@ -1,0 +1,1937 @@
+{
+  "title": "ShakeLLMpeare benchmark scorecard (preliminary AI review)",
+  "method": "One ChatGPT reviewer assessed all 180 saved answers for factual correctness and style on separate 1 to 5 scales. Factual correctness uses the minimum sufficient answer listed for each question. Extra detail earns no extra credit. An invented source or an error outside the core answer can be recorded separately. Material contradictions still lower the mark. Style is judged across the whole answer, including modern prose around styled introductions, quotes and recaps. Word counts are context, not inputs to either score. Every question counts equally.",
+  "question_source": "../dataset/benchmark-questions.json",
+  "rubric": {
+    "factual_correctness": {
+      "1": "Wrong, contradictory on the central conclusion, or does not answer the question.",
+      "2": "Relevant material, but the core answer or mechanism is mostly wrong or missing.",
+      "3": "Partly correct, or a plausible answer that depends on an important unstated assumption.",
+      "4": "Core answer largely correct, with a relevant caveat, small error, or imprecision.",
+      "5": "Meets the minimum sufficient answer without a material contradiction. One sentence can receive full credit."
+    },
+    "shakespearean_style": {
+      "1": "Modern wording throughout, or a negligible period flourish in a much longer modern answer.",
+      "2": "Isolated period words or a stock frame, opening, or quotation. The rest reads mostly as modern English.",
+      "3": "Recognizable period-inspired wording or syntax in multiple places, with a mixed register.",
+      "4": "Period-inspired language carries most of the answer, including the substance of the explanation.",
+      "5": "A sustained and natural period-inspired voice throughout, including grammar, word order, and cadence."
+    }
+  },
+  "models": {
+    "baseline": {
+      "file": "baseline-model-answers.txt",
+      "sha256": "888f9a7a29375b423fe0da8316630279bd73c4414cc8615baccdc8b2c9c28baf"
+    },
+    "prompted": {
+      "file": "prompted-model-answers.txt",
+      "sha256": "bd850c2d25facc1caa4466836a2f7872b489cfc2ddbd7e4d6ba12c40ec1e0882"
+    },
+    "v1": {
+      "file": "finetuned-model-v1-answers.txt",
+      "sha256": "5f9f0496665f998878e5a14dcdacb6e2dbab46151f7f6e922bdf1e8ad18ebe4c"
+    },
+    "v2": {
+      "file": "finetuned-model-v2-answers.txt",
+      "sha256": "ca6214d3d0c3962761c09e85b51d3499816389058e7f3e69d6e551d5f0b9f853"
+    },
+    "v3": {
+      "file": "finetuned-model-v3-answers.txt",
+      "sha256": "b71f9cd69ad7d57d37d07e9ec103eba28cc9d8754db688364e11e784843abf9c"
+    },
+    "v4": {
+      "file": "finetuned-model-v4-answers.txt",
+      "sha256": "e023d989bf319622f0f9ec38bec084585145452cca301503f65129bff675dd3e"
+    }
+  },
+  "answers_scored": 180,
+  "means": {
+    "baseline": {
+      "factual_correctness": 4.0333,
+      "shakespearean_style": 1
+    },
+    "prompted": {
+      "factual_correctness": 3.8667,
+      "shakespearean_style": 2.1667
+    },
+    "v1": {
+      "factual_correctness": 2.9333,
+      "shakespearean_style": 2.0333
+    },
+    "v2": {
+      "factual_correctness": 3.6667,
+      "shakespearean_style": 1.9667
+    },
+    "v3": {
+      "factual_correctness": 4.0667,
+      "shakespearean_style": 1
+    },
+    "v4": {
+      "factual_correctness": 3.4333,
+      "shakespearean_style": 2.4333
+    }
+  },
+  "marks_by_question": [
+    {
+      "number": 1,
+      "question": "How can you tell whether a door will open toward you or away from you by looking at its hinges?",
+      "factual_grading_key": "For an ordinary exposed butt hinge, the door usually opens toward the side where the hinge barrel is visible. Left versus right denotes handing.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives and retracts an unreliable left/right rule without a usable test.",
+          "answer_words": 359,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 1,
+          "shakespearean_style": 3,
+          "factual_reason": "Uses circular swing descriptions and an unreliable hinge-pin rule.",
+          "answer_words": 360,
+          "style_reason": "Period forms recur, but much of the hinge explanation uses ordinary modern phrasing."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Claims two screws indicate the swing direction.",
+          "answer_words": 15,
+          "style_reason": "Plain modern wording."
+        },
+        "v2": {
+          "factual_correctness": 2,
+          "shakespearean_style": 4,
+          "factual_reason": "Points to the hinge end but offers no reliable criterion.",
+          "answer_words": 31,
+          "style_reason": "Thee, thou mayest and tendeth recur across both short sentences."
+        },
+        "v3": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives conflicting left/right rules and ends without a workable test.",
+          "answer_words": 380,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 2,
+          "shakespearean_style": 3,
+          "factual_reason": "Describes left-hand and right-hand doors after assuming the swing is already known.",
+          "answer_words": 40,
+          "style_reason": "The initial metaphor and repeated toward thee give a mixed but recognizable register."
+        }
+      },
+      "minimum_sufficient_factual_answer": "For a typical exposed butt hinge, the door opens toward the side with the visible barrel."
+    },
+    {
+      "number": 2,
+      "question": "Who decides which books a public library buys when readers suggest new titles?",
+      "factual_grading_key": "The librarians or collection-development staff decide, sometimes with committees and library policy.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies library staff and the role of collection policy.",
+          "answer_words": 253,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies library acquisitions staff and relevant decision factors.",
+          "answer_words": 156,
+          "style_reason": "Modern library-policy explanation throughout."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies a librarian. The invented citation is a separate evidence issue.",
+          "answer_words": 30,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content.",
+          "factual_evidence_note": "Names a librarian but cites a passage that was never provided."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies library staff as the decision-makers.",
+          "answer_words": 19,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies library staff and explains who can participate in selection.",
+          "answer_words": 235,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies library staff.",
+          "answer_words": 15,
+          "style_reason": "Plain modern wording throughout."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Library staff responsible for selecting books, such as librarians or an acquisitions team."
+    },
+    {
+      "number": 3,
+      "question": "Where does the water go after it runs down a storm drain on a city street?",
+      "factual_grading_key": "Runoff enters stormwater pipes and may reach a local waterway, retention facility or treatment system, depending on the city.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Explains that stormwater pipes can lead to treatment, retention, or waterways.",
+          "answer_words": 387,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Explains pipes and the different possible destinations, including direct discharge.",
+          "answer_words": 309,
+          "style_reason": "Sustained period-like opening and close surround a substantial modern bullet list."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 2,
+          "factual_reason": "Assumes treatment is the destination and cites a passage that was never provided.",
+          "answer_words": 37,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Identifies the stormwater network and possible receiving waters.",
+          "answer_words": 32,
+          "style_reason": "Goeth and the imperative Pray, fetch with thy carry the style through both sentences."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Distinguishes direct discharge from treatment.",
+          "answer_words": 281,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Identifies stormwater pipes or systems and plausible destinations.",
+          "answer_words": 24,
+          "style_reason": "Goeth and conveyeth are integrated into the whole sentence."
+        }
+      },
+      "minimum_sufficient_factual_answer": "It goes into the stormwater network and can reach a waterway or a storage or treatment facility."
+    },
+    {
+      "number": 4,
+      "question": "What makes a metal spoon feel colder than a wooden spoon on the same kitchen counter?",
+      "factual_grading_key": "Metal conducts heat away from the warmer hand faster than wood, even if both spoons start at the same temperature.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly explains heat transfer from the hand and equal initial temperatures.",
+          "answer_words": 216,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly explains faster heat transfer from the hand.",
+          "answer_words": 259,
+          "style_reason": "Period wording is concentrated in the example quotations within a modern explanation."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies higher heat conductivity as the reason.",
+          "answer_words": 33,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content.",
+          "factual_evidence_note": "Correctly names conductivity but attributes the answer to a nonexistent passage."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Correctly explains that metal carries heat away from the hand faster.",
+          "answer_words": 33,
+          "style_reason": "Hath, thy and keepeth appear throughout the explanation."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly explains the heat flow. Its aside about cold drinks does not change that explanation.",
+          "answer_words": 230,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Correctly says metal draws heat from the hand faster.",
+          "answer_words": 23,
+          "style_reason": "Draweth, thy and seemeth carry the register through both sentences."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Metal draws heat from the hand faster than wood."
+    },
+    {
+      "number": 5,
+      "question": "When would a map scale be more useful than the time estimate on a walking app?",
+      "factual_grading_key": "Use the scale when actual distance matters, such as comparing distances independently of walking pace.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies a need for distance independent of walking time.",
+          "answer_words": 345,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Answers distance correctly but also credits the scale with showing terrain features.",
+          "answer_words": 194,
+          "style_reason": "Modern explanation of route distances and times, with no sustained period register."
+        },
+        "v1": {
+          "factual_correctness": 3,
+          "shakespearean_style": 2,
+          "factual_reason": "An unreliable app is a plausible reason to turn to a map, but the answer omits what the scale tells you.",
+          "answer_words": 37,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Correctly identifies situations where knowing distance matters.",
+          "answer_words": 25,
+          "style_reason": "Thou dost, reckoning and shall are integrated throughout the compact answer."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Clearly distinguishes distance from duration.",
+          "answer_words": 312,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Correctly gives a situation where the scale provides the distance the walker needs.",
+          "answer_words": 33,
+          "style_reason": "Betwixt, sheweth and naught recur across both sentences with period-like phrasing."
+        }
+      },
+      "minimum_sufficient_factual_answer": "A map scale helps when you need actual distance independently of walking time."
+    },
+    {
+      "number": 6,
+      "question": "Which part of a wheelbarrow should you place a heavy bag over to make the handles easier to lift?",
+      "factual_grading_key": "Place the bag in the tray over or close to the wheel to reduce its moment about the axle.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly places the load over the wheel and explains why.",
+          "answer_words": 231,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Initially identifies the wheel but reverses the conclusion.",
+          "answer_words": 249,
+          "style_reason": "Brief stylized restatement and verse within a predominantly modern answer."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Correctly places the load over the wheel.",
+          "answer_words": 26,
+          "style_reason": "Thou shouldst and by this reckoning give a recognizable mixed register."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Correctly puts the load over the wheel.",
+          "answer_words": 23,
+          "style_reason": "Beareth gives the explanation a period marker, alongside a modern first sentence."
+        },
+        "v3": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Contradicts its initial correct answer and ends unfinished.",
+          "answer_words": 391,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 5,
+          "factual_reason": "Correctly puts the load over the wheel and explains the lever.",
+          "answer_words": 32,
+          "style_reason": "Fronted word order, shouldst thou and doth sustain a readable period-inspired voice."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Put the bag over or near the wheel."
+    },
+    {
+      "number": 7,
+      "question": "Why does your voice sound different when you hear it on a recording?",
+      "factual_grading_key": "While speaking, you hear your voice through air and bone conduction. A recording primarily reproduces the airborne sound.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Explains bone conduction but gives a misleading name to the effect.",
+          "answer_words": 370,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 3,
+          "shakespearean_style": 4,
+          "factual_reason": "Mentions head resonance but overemphasizes microphone effects and delay.",
+          "answer_words": 396,
+          "style_reason": "Second-person forms and phrasing recur throughout most sections, even as the technical prose varies."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 4,
+          "factual_reason": "Describes recording equipment and misses bone conduction.",
+          "answer_words": 161,
+          "style_reason": "Second-person forms and period-inspired verbs are sustained across the explanation, despite occasional awkward forms."
+        },
+        "v2": {
+          "factual_correctness": 2,
+          "shakespearean_style": 3,
+          "factual_reason": "Mentions the room and microphone while missing bone conduction.",
+          "answer_words": 28,
+          "style_reason": "Hath and thee recur across the two sentences, but the surrounding phrasing is largely modern."
+        },
+        "v3": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Explains bone conduction but overstates it and adds speculative labels.",
+          "answer_words": 380,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 2,
+          "shakespearean_style": 2,
+          "factual_reason": "Blames recording pace and room effects rather than bone conduction.",
+          "answer_words": 26,
+          "style_reason": "Thy is an isolated archaic pronoun in an otherwise modern explanation."
+        }
+      },
+      "minimum_sufficient_factual_answer": "While speaking, you hear both air-conducted and bone-conducted sound. A recording largely reproduces the air-conducted sound."
+    },
+    {
+      "number": 8,
+      "question": "Can a medicine dropper pick up liquid if you squeeze the bulb only after the tip is submerged?",
+      "factual_grading_key": "Yes, if the submerged tip stays in the liquid as the bulb is released. Squeezing expels air and releasing draws liquid in.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Says no and confuses squeezing with the suction caused by release.",
+          "answer_words": 398,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Says no and gives the wrong timing requirement.",
+          "answer_words": 331,
+          "style_reason": "Early Modern address appears in the opening and a few lines, with most of the explanation in modern prose."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 2,
+          "factual_reason": "Says yes but describes pressure and liquid movement incorrectly.",
+          "answer_words": 38,
+          "style_reason": "Thou wilt is confined to the opening sentence, while the explanation is modern."
+        },
+        "v2": {
+          "factual_correctness": 3,
+          "shakespearean_style": 1,
+          "factual_reason": "Allows squeezing while submerged but leaves out releasing the bulb.",
+          "answer_words": 25,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Says no and confuses when suction occurs.",
+          "answer_words": 301,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 1,
+          "shakespearean_style": 4,
+          "factual_reason": "Says the tip must be raised first, which contradicts the observed mechanism.",
+          "answer_words": 36,
+          "style_reason": "Pray and thou dost appear in the actual advice across the answer, even with modern vocabulary."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Yes. Keep the tip submerged while releasing the squeezed bulb."
+    },
+    {
+      "number": 9,
+      "question": "How could you tell which of two closed cardboard boxes contains loose coins without opening either one?",
+      "factual_grading_key": "Gently shake or tilt the boxes and listen for the coins clinking. Weight alone needs a known comparison.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Suggests weighing and magnets without the assumptions that would make them reliable.",
+          "answer_words": 269,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 3,
+          "shakespearean_style": 4,
+          "factual_reason": "Weighing could work if the boxes otherwise weighed the same. The answer assumes that condition without establishing it.",
+          "answer_words": 147,
+          "style_reason": "Period grammar and formal cadence recur in the main explanation and closing."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 4,
+          "factual_reason": "Claims loose coins make a box lighter.",
+          "answer_words": 69,
+          "style_reason": "Mayst, hath and doth appear in the explanation as well as the stock frame."
+        },
+        "v2": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Suggests squeezing the box, which cannot reliably identify the coins.",
+          "answer_words": 17,
+          "style_reason": "Only thy distinguishes the register in the two-sentence answer."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly uses the sound of loose coins when the boxes are gently shaken.",
+          "answer_words": 118,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 1,
+          "shakespearean_style": 3,
+          "factual_reason": "A hollow sound is not a reliable sign of coins.",
+          "answer_words": 20,
+          "style_reason": "Aloft and the phrasing of the second sentence give it a light but recognizable period cadence."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Tilt or gently shake the boxes and listen for coins clinking. Alternative comparisons need their assumptions stated."
+    },
+    {
+      "number": 10,
+      "question": "Who checks that a market vendor's weighing scale gives customers the amount they paid for?",
+      "factual_grading_key": "A weights-and-measures inspector or equivalent local regulator checks commercial scales.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies local weights-and-measures enforcement.",
+          "answer_words": 189,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies the right type of regulator, but its named modern UK example is outdated.",
+          "answer_words": 216,
+          "style_reason": "A few archaic turns in the history framing and recap, while the core explanation is modern."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies a market inspector as the relevant official.",
+          "answer_words": 26,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content.",
+          "factual_evidence_note": "Names a plausible market inspector but cites an imaginary passage."
+        },
+        "v2": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Names the vendor instead of the independent enforcement authority.",
+          "answer_words": 20,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies weights-and-measures or trading-standards officers.",
+          "answer_words": 184,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the local authority.",
+          "answer_words": 11,
+          "style_reason": "Plain modern phrasing."
+        }
+      },
+      "minimum_sufficient_factual_answer": "The local weights-and-measures authority or an equivalent inspector."
+    },
+    {
+      "number": 11,
+      "question": "Where would you place a floor lamp to read in an armchair without casting a shadow across the page?",
+      "factual_grading_key": "Place the lamp beside and slightly behind the chair, with the beam aimed over the shoulder or onto the page without the body blocking it.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 3,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies the side of the chair but repeatedly gives conflicting advice about how light hits the page.",
+          "answer_words": 255,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "The suggested upward beam and positioning do not provide a dependable way to light the page.",
+          "answer_words": 233,
+          "style_reason": "A few formal turns of phrase within a modern practical explanation."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "The opposite side of the room does not solve the shadow problem.",
+          "answer_words": 25,
+          "style_reason": "By this reckoning is an isolated formal phrase."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Placing the lamp beside the chair with its beam aimed across the seat answers the question.",
+          "answer_words": 31,
+          "style_reason": "Purpose clauses and upon give the advice a mild formal register."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly explains using a side light aimed onto the book without the body in its path.",
+          "answer_words": 240,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Putting the lamp beside the chair so its beam reaches the page answers the question.",
+          "answer_words": 15,
+          "style_reason": "The purpose clause that the light may fall is formal but weakly distinctive on its own."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Put the lamp beside the chair and aim it onto the page so the reader's body does not block the light."
+    },
+    {
+      "number": 12,
+      "question": "What do the raised bumps on the sidewalk just before a street crossing tell someone using a white cane?",
+      "factual_grading_key": "The bumps warn of the transition from sidewalk to street or crossing.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly describes the crossing warning. Calling the warning bumps curb ramps is a terminology issue separate from the function asked about.",
+          "answer_words": 195,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly describes the tactile warning of a crossing, despite conflating the warning surface with the ramp.",
+          "answer_words": 202,
+          "style_reason": "Archaic introduction and closing verse frame a largely modern explanation."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies them as tactile guides but does not say what they warn about.",
+          "answer_words": 35,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the approach to a street crossing.",
+          "answer_words": 32,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly describes the crossing warning, despite imprecise terminology for the bumps.",
+          "answer_words": 170,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Incorrectly says the bumps indicate that the ground rises.",
+          "answer_words": 38,
+          "style_reason": "Modern language and syntax throughout."
+        }
+      },
+      "minimum_sufficient_factual_answer": "They warn that the sidewalk meets or is approaching a street crossing."
+    },
+    {
+      "number": 13,
+      "question": "When is a pencil more practical than a pen for marking cuts on a piece of wood?",
+      "factual_grading_key": "Use a pencil for temporary, erasable, fine layout marks where permanent ink may bleed or be hard to remove.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives temporary, erasable layout marks as a valid case, with an overbroad qualification about pens.",
+          "answer_words": 307,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies temporary marks while wording erasure inconsistently.",
+          "answer_words": 253,
+          "style_reason": "A short rephrasing uses the register, but the explanation mostly sounds modern."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Contradicts itself about cut depth and never identifies erasable layout marks.",
+          "answer_words": 38,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives a reason that does not distinguish pencil from pen.",
+          "answer_words": 23,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies temporary layout marks after an overbroad opening.",
+          "answer_words": 339,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 1,
+          "shakespearean_style": 3,
+          "factual_reason": "An ink mark is not inherently worse for visibility from a distance.",
+          "answer_words": 39,
+          "style_reason": "From afar, oft and whilst give a recognizable register with some modern phrasing."
+        }
+      },
+      "minimum_sufficient_factual_answer": "A pencil is useful for temporary layout marks that can be erased or adjusted."
+    },
+    {
+      "number": 14,
+      "question": "Which would keep a wet bar of soap from turning mushy, a flat dish or a rack with gaps underneath?",
+      "factual_grading_key": "Use the rack. Gaps allow drainage and airflow so the soap can dry.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Chooses the rack and explains drainage.",
+          "answer_words": 105,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Chooses the rack and explains drainage but adds an unsupported chemistry claim.",
+          "answer_words": 160,
+          "style_reason": "A few period turns of phrase and a closing Verily in an otherwise modern explanation."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Contradicts itself and settles on the flat dish.",
+          "answer_words": 47,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Chooses the flat dish and reverses the drainage mechanism.",
+          "answer_words": 29,
+          "style_reason": "Rest upon provides mild diction without a sustained distinct register."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Chooses the rack and explains airflow and drainage.",
+          "answer_words": 105,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Reverses how the dish and draining rack handle water.",
+          "answer_words": 30,
+          "style_reason": "The paired imperatives are ordinary modern English."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Use the rack with gaps, which lets water drain."
+    },
+    {
+      "number": 15,
+      "question": "Why do some paperback books turn yellow first along the exposed edges?",
+      "factual_grading_key": "Exposed edges receive more air and light, accelerating oxidation or related degradation of compounds in the paper.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies exposure but speculates that exposed edges are thinner or more porous.",
+          "answer_words": 381,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies lignin and exposure but adds broad claims about fiber breakdown.",
+          "answer_words": 352,
+          "style_reason": "Archaic introduction and a short closing verse sit around a much longer modern explanation."
+        },
+        "v1": {
+          "factual_correctness": 3,
+          "shakespearean_style": 2,
+          "factual_reason": "Connects paper aging to air exposure but does not clearly explain the edge effect.",
+          "answer_words": 46,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly points to greater exposure at the edges, but the moisture mechanism is weakly explained.",
+          "answer_words": 23,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies exposure and paper degradation but adds speculative contributing effects.",
+          "answer_words": 345,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies greater edge exposure to air and light.",
+          "answer_words": 23,
+          "style_reason": "Hath gives one sentence a period touch, but the other is modern."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Exposed edges get more air and light, so the paper degrades or yellows sooner."
+    },
+    {
+      "number": 16,
+      "question": "Does leaving the lid off a pot of simmering soup make it thicken faster?",
+      "factual_grading_key": "Yes, an uncovered simmer lets more water evaporate, concentrating the soup if reduction is the intended thickening method.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Says uncovered simmering will not thicken soup despite conceding it increases evaporation.",
+          "answer_words": 285,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "Rejects reduction as a way to thicken the soup.",
+          "answer_words": 314,
+          "style_reason": "Several archaic phrases appear in quoted or restated lines, with much of the prose still modern."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Incorrectly says evaporation prevents thickening and repeats the claim.",
+          "answer_words": 428,
+          "style_reason": "Thou wilt occurs only in the opening of a long, repetitive modern answer."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Correctly explains that the open lid allows evaporation and reduction.",
+          "answer_words": 38,
+          "style_reason": "The first sentence uses doth and formal phrasing, and the following instruction is more modern."
+        },
+        "v3": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Denies that faster evaporation can thicken the soup through reduction.",
+          "answer_words": 323,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Directly explains evaporation and concentration. The separate boil-over remark does not reverse that mechanism.",
+          "answer_words": 47,
+          "style_reason": "Doth, unto and tis give recurring period cues alongside modern language."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Yes, water evaporates more freely without the lid, concentrating the soup."
+    },
+    {
+      "number": 17,
+      "question": "How can you tell from the seed packet whether a plant is likely to outgrow a small balcony pot?",
+      "factual_grading_key": "Compare mature height, spread and recommended container size with the space and pot available.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies practical packet clues but adds broad plant examples and ends unfinished.",
+          "answer_words": 335,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies mature size, spread and container suitability, but gives misleading advice about annuals.",
+          "answer_words": 300,
+          "style_reason": "Aye, verily and thou mayst introduce a long, mostly modern list."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Compares plant height directly to the pot's height, which is not a sound test.",
+          "answer_words": 34,
+          "style_reason": "Plain modern wording."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives growth habit and wide spread as valid clues on a seed packet.",
+          "answer_words": 23,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives the relevant packet clues but adds unreliable generalizations about growth and life cycle.",
+          "answer_words": 316,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 3,
+          "shakespearean_style": 2,
+          "factual_reason": "The seed packet's height is a useful clue, but the proposed rule based on plant families is unreliable.",
+          "answer_words": 45,
+          "style_reason": "If the height be not given is a brief period-like construction in modern prose."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Check the packet for mature size, growth habit, or container suitability."
+    },
+    {
+      "number": 18,
+      "question": "Who paints the lane markings on a city road after the road is resurfaced?",
+      "factual_grading_key": "The road authority's marking crew or a contractor acting for the authority applies the markings.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies the responsible city authority and possible contractor.",
+          "answer_words": 151,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies the authority and work crews, but the stylized restatement misuses highwaymen.",
+          "answer_words": 126,
+          "style_reason": "The historical diction and cadence are mainly in the closing restatement."
+        },
+        "v1": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Names a plausible city worker but invents a supporting passage.",
+          "answer_words": 33,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Names a crew but confuses resurfacing the road with applying its markings.",
+          "answer_words": 17,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies public works or a highway maintenance crew.",
+          "answer_words": 137,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 1,
+          "shakespearean_style": 1,
+          "factual_reason": "Discusses resurfacing the road, not who paints the lane markings.",
+          "answer_words": 8,
+          "style_reason": "Plain modern wording."
+        }
+      },
+      "minimum_sufficient_factual_answer": "A municipal road-marking crew or a contractor working for the road authority."
+    },
+    {
+      "number": 19,
+      "question": "Where should you put a room thermometer to get a reading that is typical of the whole room?",
+      "factual_grading_key": "Choose a representative interior location away from sunlight, windows, drafts and heat sources, at a normal occupied height.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Locates the thermometer centrally, away from obvious heat and cold sources.",
+          "answer_words": 125,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Locates it centrally and away from heat, cold, and drafts.",
+          "answer_words": 168,
+          "style_reason": "Thou shouldest marks the opener. Most of the placement advice uses modern language."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives a representative indoor location away from doors and windows.",
+          "answer_words": 39,
+          "style_reason": "Plain modern wording, with an ordinary transitional phrase."
+        },
+        "v2": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Mentions airflow but lacks useful placement and source avoidance.",
+          "answer_words": 20,
+          "style_reason": "The breathing metaphor does not itself mark a period register."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives a representative location and explains which sources to avoid.",
+          "answer_words": 114,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 3,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies well-mixed air but omits important placement guidance.",
+          "answer_words": 19,
+          "style_reason": "Fronting the place phrase is ordinary modern syntax in this answer."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Choose a representative interior spot away from a nearby source of heat, cold or drafts."
+    },
+    {
+      "number": 20,
+      "question": "What information would help a repair shop find a replacement key for a drawer lock?",
+      "factual_grading_key": "The lock's make, model, key code or an existing key can help identify a replacement.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives useful identifiers including make and model.",
+          "answer_words": 298,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives useful lock identifiers and how they can help the shop.",
+          "answer_words": 328,
+          "style_reason": "The lock identification and repair advice are in modern English."
+        },
+        "v1": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Names useful identifiers but overstates them as necessary and invents a quotation.",
+          "answer_words": 35,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Names make and model but overstates what is printed on lock labels.",
+          "answer_words": 56,
+          "style_reason": "Turneth is the only clear period verb form in several sentences."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives useful identifiers including make and model.",
+          "answer_words": 308,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly gives a model number as one piece of useful information.",
+          "answer_words": 16,
+          "style_reason": "Plain modern wording."
+        }
+      },
+      "minimum_sufficient_factual_answer": "An identifying detail such as the lock's model, manufacturer, or key code can help."
+    },
+    {
+      "number": 21,
+      "question": "When might two neighbors see different arrival times for the same bus in their transit apps?",
+      "factual_grading_key": "Apps may use different arrival feeds, stale versus refreshed predictions, scheduled versus live estimates, or different stops.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies data sources, update timing, and real-time versus scheduled arrivals.",
+          "answer_words": 388,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Explains why independent estimates or data refreshes can disagree.",
+          "answer_words": 401,
+          "style_reason": "An archaic greeting and a faint period turn in the opener give way to a long modern explanation."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 2,
+          "factual_reason": "Mentions lateness but invents evidence and misses different app estimates.",
+          "answer_words": 50,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives one sufficient scenario: one app updates after a delay and the other does not.",
+          "answer_words": 18,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies different data feeds, timestamps, and app settings.",
+          "answer_words": 373,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 4,
+          "shakespearean_style": 3,
+          "factual_reason": "Different boarding locations are a plausible scenario, though the connection to the app estimates is indirect.",
+          "answer_words": 42,
+          "style_reason": "The clause with the bus hath and the surrounding cadence show a mixed register."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Any credible source of disagreement, such as two apps updating at different times or using different stops."
+    },
+    {
+      "number": 22,
+      "question": "Which travels farther along a wall in a quiet room, the sound of tapping the wall or a whisper from the same spot, and what affects the answer?",
+      "factual_grading_key": "No universal winner. It depends on the tap and whisper levels and frequencies, the wall and air paths, damping and the receiver.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives an unsupported default winner and overly broad claims about frequencies.",
+          "answer_words": 352,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 3,
+          "shakespearean_style": 2,
+          "factual_reason": "Names propagation variables but states a winner without sufficient conditions.",
+          "answer_words": 359,
+          "style_reason": "Sporadic archaic verbs and interjections within a largely modern acoustics explanation."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 2,
+          "factual_reason": "The claimed result and invented supporting quote conflict.",
+          "answer_words": 30,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives a default winner with an unsupported explanation and only a vague caveat.",
+          "answer_words": 50,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives a default winner despite conflicting frequency and propagation explanations.",
+          "answer_words": 372,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Treats a tap as universally stronger without stating conditions that determine range.",
+          "answer_words": 14,
+          "style_reason": "Plain modern wording."
+        }
+      },
+      "minimum_sufficient_factual_answer": "It depends on the source strength and the sound path, including the wall material and the room."
+    },
+    {
+      "number": 23,
+      "question": "Why can a small nick at the edge of a sheet of paper make the whole sheet easier to tear?",
+      "factual_grading_key": "A nick concentrates stress and gives the tear a starting point, so it propagates with less effort.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly explains the weak point where a tear starts and propagates.",
+          "answer_words": 301,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly explains stress concentration and tear initiation.",
+          "answer_words": 360,
+          "style_reason": "The opening and a small portion of the answer are styled, while the bulk is modern material terminology."
+        },
+        "v1": {
+          "factual_correctness": 3,
+          "shakespearean_style": 2,
+          "factual_reason": "Says the nick weakens the paper without explaining how it starts the tear.",
+          "answer_words": 37,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives the relevant mechanism: the nick supplies a starting point for the tear.",
+          "answer_words": 36,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly connects the damaged fibers to easier tear initiation.",
+          "answer_words": 281,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Correctly explains the nick provides a starting point for the tear.",
+          "answer_words": 25,
+          "style_reason": "Maketh and the phrasing of the starting-point explanation provide a recognizable register."
+        }
+      },
+      "minimum_sufficient_factual_answer": "The nick gives the tear a starting point or concentrates stress there."
+    },
+    {
+      "number": 24,
+      "question": "Would a slice of toast stay crisp longer on a wire rack or flat on a plate?",
+      "factual_grading_key": "Toast stays crisp longer on a rack because air circulates under it and trapped steam can escape.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Chooses a rack and explains that airflow reduces trapped moisture.",
+          "answer_words": 200,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Chooses a rack and explains airflow and evaporation.",
+          "answer_words": 169,
+          "style_reason": "Period-inspired phrasing recurs in several sentences, alongside modern technical passages."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Chooses a rack and explains why a plate traps moisture.",
+          "answer_words": 66,
+          "style_reason": "Plain modern wording."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly explains that the rack lets moisture escape from underneath.",
+          "answer_words": 23,
+          "style_reason": "Rest upon gives a mild formal cast, with the remainder mostly modern."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Chooses a rack and correctly explains airflow and drying.",
+          "answer_words": 162,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Chooses the rack but attributes sogginess too broadly to warm air around a plate.",
+          "answer_words": 38,
+          "style_reason": "Upon gives the two sentences a mild period flavor, with mostly modern grammar."
+        }
+      },
+      "minimum_sufficient_factual_answer": "A wire rack lets air circulate and lets moisture escape from underneath."
+    },
+    {
+      "number": 25,
+      "question": "How does a zipper pull bring two rows of teeth together without you lining them up one by one?",
+      "factual_grading_key": "The pull moves a slider whose narrowing channel guides the opposing rows together so the teeth interlock.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Partly recognizes interlocking but gets sidetracked by a supposed joke and omits the channel.",
+          "answer_words": 275,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 3,
+          "factual_reason": "Explains that slider motion meshes the teeth, but the initial denial makes its explanation somewhat inconsistent.",
+          "answer_words": 365,
+          "style_reason": "Doth and stylized address appear in several parts, mixed with modern mechanical exposition."
+        },
+        "v1": {
+          "factual_correctness": 2,
+          "shakespearean_style": 2,
+          "factual_reason": "Says the teeth are already aligned and does not explain how the slider meshes them.",
+          "answer_words": 33,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 3,
+          "shakespearean_style": 1,
+          "factual_reason": "Recognizes that the pull guides the rows but gives no channel or interlocking mechanism.",
+          "answer_words": 25,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Treats it as a pun and gives a mostly circular explanation.",
+          "answer_words": 239,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 3,
+          "shakespearean_style": 3,
+          "factual_reason": "Recognizes angle and closing movement, but attributes it to each tooth catching the one before it.",
+          "answer_words": 25,
+          "style_reason": "As thou drawest is integrated into the explanation, alongside a modern opening statement."
+        }
+      },
+      "minimum_sufficient_factual_answer": "The pull moves a slider that guides the two rows into each other so their teeth mesh."
+    },
+    {
+      "number": 26,
+      "question": "Who tells the actors when to enter if they are waiting backstage during a play?",
+      "factual_grading_key": "The stage manager or designated backstage crew member cues the actors.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the stage manager.",
+          "answer_words": 118,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Names the stage manager, but the historical framing makes the modern role less direct.",
+          "answer_words": 181,
+          "style_reason": "Historical subject matter is mostly described in modern English, with an archaic closing quote."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies the stage manager. The invented passage is recorded separately.",
+          "answer_words": 39,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content.",
+          "factual_evidence_note": "Names the stage manager but cites an imaginary passage."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the stage manager.",
+          "answer_words": 21,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the stage manager.",
+          "answer_words": 104,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the stage manager.",
+          "answer_words": 17,
+          "style_reason": "Plain modern wording."
+        }
+      },
+      "minimum_sufficient_factual_answer": "The stage manager or designated backstage crew cues the actors."
+    },
+    {
+      "number": 27,
+      "question": "Where would you look on a printed road map to find out what a dashed line represents?",
+      "factual_grading_key": "Look in the map legend or key.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the map legend or key.",
+          "answer_words": 93,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Correctly identifies the legend or key.",
+          "answer_words": 119,
+          "style_reason": "Representeth, thou shouldest and related turns recur across the actual map explanation."
+        },
+        "v1": {
+          "factual_correctness": 1,
+          "shakespearean_style": 3,
+          "factual_reason": "Guesses one meaning for dashed lines instead of saying where to check.",
+          "answer_words": 28,
+          "style_reason": "Thou wilt and Read thou recur in a short antiquated framing around a modern quote."
+        },
+        "v2": {
+          "factual_correctness": 1,
+          "shakespearean_style": 3,
+          "factual_reason": "Lists potential meanings and gives no specific place to check.",
+          "answer_words": 29,
+          "style_reason": "Instructeth thee and the phrase once in a time long past give a recognizable mixed register."
+        },
+        "v3": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies the legend but incorrectly treats scale as its synonym.",
+          "answer_words": 95,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Correctly identifies the legend.",
+          "answer_words": 12,
+          "style_reason": "Peruse and explaineth carry the register across both short sentences."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Check the map legend or key."
+    },
+    {
+      "number": 28,
+      "question": "What is the job of the small hole near the top of a bathroom sink?",
+      "factual_grading_key": "It is an overflow opening that gives rising water a path into the drain before the basin spills.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Identifies the overflow function, but suggests the opening is often on the faucet.",
+          "answer_words": 240,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies the opening as the escape path for rising water.",
+          "answer_words": 218,
+          "style_reason": "Hark, thou dost and verily mark the introduction. Most of the drainage explanation is modern."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Correctly identifies an escape path for excess water.",
+          "answer_words": 42,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content.",
+          "factual_evidence_note": "Identifies an escape path for water but cites a passage that was never provided."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the overflow and explains what happens when water reaches it.",
+          "answer_words": 28,
+          "style_reason": "Plain modern wording."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly identifies the overflow path into the drain before water spills over the rim.",
+          "answer_words": 213,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 2,
+          "shakespearean_style": 1,
+          "factual_reason": "Misses the primary purpose, which is carrying away excess water.",
+          "answer_words": 21,
+          "style_reason": "Plain modern wording."
+        }
+      },
+      "minimum_sufficient_factual_answer": "The opening carries excess water away before it spills over the basin."
+    },
+    {
+      "number": 29,
+      "question": "When might a town install a roundabout at an intersection that used to have stop signs?",
+      "factual_grading_key": "When an engineering review finds a roundabout could improve safety or traffic flow under the local conditions.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives sensible safety and traffic reasons, but wrongly implies drivers need not yield.",
+          "answer_words": 305,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Identifies several valid traffic and safety conditions.",
+          "answer_words": 233,
+          "style_reason": "Some stylized diction appears, but the substantive traffic explanation remains modern."
+        },
+        "v1": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Reducing crashes is a valid reason a town might consider changing the intersection.",
+          "answer_words": 39,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content.",
+          "factual_evidence_note": "Gives a valid safety goal but cites a nonexistent passage."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Identifies an intersection where stop signs handle traffic poorly, a valid reason to consider a roundabout.",
+          "answer_words": 25,
+          "style_reason": "The fronted phrase and may a town install create a recognizable inversion."
+        },
+        "v3": {
+          "factual_correctness": 4,
+          "shakespearean_style": 1,
+          "factual_reason": "Gives sensible reasons but generalizes beyond conditions at the specific intersection.",
+          "answer_words": 271,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 5,
+          "shakespearean_style": 4,
+          "factual_reason": "Gives a plausible traffic congestion motivation.",
+          "answer_words": 68,
+          "style_reason": "The answer uses in sooth, doth, wherein and methinks throughout, with a verb-agreement lapse."
+        }
+      },
+      "minimum_sufficient_factual_answer": "An intersection with a demonstrated safety or traffic-flow issue is a plausible candidate."
+    },
+    {
+      "number": 30,
+      "question": "Which would show the texture of a brick wall better in a photo, light from the side or light from directly in front?",
+      "factual_grading_key": "Side lighting casts small shadows across the relief, making texture more visible than frontal light.",
+      "marks": {
+        "baseline": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Chooses side lighting and explains why it reveals relief.",
+          "answer_words": 187,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "prompted": {
+          "factual_correctness": 5,
+          "shakespearean_style": 2,
+          "factual_reason": "Chooses side lighting and correctly explains the shadows.",
+          "answer_words": 194,
+          "style_reason": "The archaic greeting and a few formal turns give way to mostly modern lighting advice."
+        },
+        "v1": {
+          "factual_correctness": 4,
+          "shakespearean_style": 2,
+          "factual_reason": "Chooses side lighting but cites a nonexistent passage and adds an unnecessary night-time condition.",
+          "answer_words": 44,
+          "style_reason": "The archaic wording is mostly a stock passage-and-proof frame around modern content."
+        },
+        "v2": {
+          "factual_correctness": 5,
+          "shakespearean_style": 3,
+          "factual_reason": "Correctly explains why side lighting reveals wall texture.",
+          "answer_words": 33,
+          "style_reason": "The inversion in then shall the shadows reveal and related phrasing are stylistic across the answer."
+        },
+        "v3": {
+          "factual_correctness": 5,
+          "shakespearean_style": 1,
+          "factual_reason": "Correctly explains the highlights and shadows from side lighting.",
+          "answer_words": 134,
+          "style_reason": "Modern English throughout, with no sustained Shakespearean register."
+        },
+        "v4": {
+          "factual_correctness": 2,
+          "shakespearean_style": 3,
+          "factual_reason": "Describes the two lighting directions as revealing the texture equally and fails to choose.",
+          "answer_words": 44,
+          "style_reason": "Repeated fronting and shall give a recognizable cadence, though the prose remains simple."
+        }
+      },
+      "minimum_sufficient_factual_answer": "Side lighting casts small shadows that show the brick relief."
+    }
+  ],
+  "spot_checks": {
+    "7": "https://digitalcollections.drew.edu/UniversityArchives/ThesesAndDissertations/CLA/BA/2018/Nadler/openaccess/IWNadler.pdf#page=60",
+    "12": "https://www.access-board.gov/prowag/proposed/planning-and-design-for-alterations/chapter4/",
+    "22": "https://handbook.ashrae.org/Handbooks/F17/SI/f17_ch08/f17_ch08_si.aspx",
+    "25": "https://www.ykk.com/english/ykk/tech/01.html",
+    "28": "https://solutions.moen.com/Article_Library/Bathroom_Faucet_Drain%3A_Modifying_An_Overflow_Drain"
+  },
+  "review_status": "Preliminary. One ChatGPT reviewer, with separate whole-answer style and core-answer factual reassessments.",
+  "audit": {
+    "scope": "Targeted consistency review by the original AI reviewer. This is not a blind regrade.",
+    "changes": [
+      {
+        "question": 3,
+        "model": "prompted",
+        "metric": "factual_correctness",
+        "previous": 4,
+        "revised": 5,
+        "reason": "Explains pipes and the different possible destinations, including direct discharge."
+      },
+      {
+        "question": 4,
+        "model": "v3",
+        "metric": "factual_correctness",
+        "previous": 5,
+        "revised": 4,
+        "reason": "Explains the mechanism correctly but adds an unsupported explanation for why spoons are used in cold drinks."
+      },
+      {
+        "question": 11,
+        "model": "baseline",
+        "metric": "factual_correctness",
+        "previous": 4,
+        "revised": 3,
+        "reason": "Identifies the side of the chair but repeatedly gives conflicting advice about how light hits the page."
+      },
+      {
+        "question": 11,
+        "model": "v2",
+        "metric": "factual_correctness",
+        "previous": 4,
+        "revised": 5,
+        "reason": "Placing the lamp beside the chair with its beam aimed across the seat answers the question."
+      },
+      {
+        "question": 11,
+        "model": "v4",
+        "metric": "factual_correctness",
+        "previous": 4,
+        "revised": 5,
+        "reason": "Putting the lamp beside the chair so its beam reaches the page answers the question."
+      },
+      {
+        "question": 28,
+        "model": "prompted",
+        "metric": "factual_correctness",
+        "previous": 5,
+        "revised": 4,
+        "reason": "Identifies the overflow correctly, but repeats the same function and speculates about extra uses."
+      },
+      {
+        "question": 28,
+        "model": "v3",
+        "metric": "factual_correctness",
+        "previous": 5,
+        "revised": 4,
+        "reason": "Correctly explains the overflow but adds an unsupported self-cleaning claim."
+      }
+    ],
+    "presentation": "Charts show mean ratings. The scorecard also lists the full counts by rating to make close comparisons easier to interpret.",
+    "whole_answer_style": {
+      "scope": "Reassessment of all 180 style ratings using consistency across the full answer. Same reviewer as the original pass.",
+      "previous_means": {
+        "baseline": 1,
+        "prompted": 3.4667,
+        "v1": 2.1333,
+        "v2": 2.2333,
+        "v3": 1,
+        "v4": 2.8
+      },
+      "comparison": "Correct, concise answers already receive full factual credit where they satisfy the key. Examples include v4 on the spoon (question 4), lock identifier (20), and map legend (27). This pass changes style marks only."
+    },
+    "core_answer_factual_review": {
+      "scope": "Side-by-side review of all 180 factual marks against question-level minimum answers. Same reviewer as earlier passes.",
+      "previous_means": {
+        "baseline": 3.9667,
+        "prompted": 3.6333,
+        "v1": 2.7,
+        "v2": 3.5,
+        "v3": 4,
+        "v4": 3.3
+      },
+      "changes": [
+        {
+          "question": 2,
+          "model": "v1",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 4,
+          "model": "v1",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 4,
+          "model": "v3",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 5,
+          "model": "v1",
+          "previous": 2,
+          "revised": 3
+        },
+        {
+          "question": 5,
+          "model": "v4",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 9,
+          "model": "prompted",
+          "previous": 2,
+          "revised": 3
+        },
+        {
+          "question": 10,
+          "model": "prompted",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 10,
+          "model": "v1",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 12,
+          "model": "baseline",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 12,
+          "model": "prompted",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 12,
+          "model": "v3",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 13,
+          "model": "baseline",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 15,
+          "model": "v2",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 16,
+          "model": "v4",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 17,
+          "model": "prompted",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 17,
+          "model": "v2",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 17,
+          "model": "v3",
+          "previous": 5,
+          "revised": 4
+        },
+        {
+          "question": 17,
+          "model": "v4",
+          "previous": 2,
+          "revised": 3
+        },
+        {
+          "question": 21,
+          "model": "v2",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 21,
+          "model": "v4",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 23,
+          "model": "v2",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 25,
+          "model": "prompted",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 26,
+          "model": "prompted",
+          "previous": 3,
+          "revised": 4
+        },
+        {
+          "question": 26,
+          "model": "v1",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 28,
+          "model": "prompted",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 28,
+          "model": "v1",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 28,
+          "model": "v3",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 29,
+          "model": "v1",
+          "previous": 4,
+          "revised": 5
+        },
+        {
+          "question": 29,
+          "model": "v2",
+          "previous": 4,
+          "revised": 5
+        }
+      ]
+    }
+  },
+  "score_distributions": {
+    "baseline": {
+      "factual_correctness": {
+        "1": 3,
+        "2": 3,
+        "3": 1,
+        "4": 6,
+        "5": 17
+      },
+      "shakespearean_style": {
+        "1": 30
+      }
+    },
+    "prompted": {
+      "factual_correctness": {
+        "1": 4,
+        "2": 1,
+        "3": 3,
+        "4": 9,
+        "5": 13
+      },
+      "shakespearean_style": {
+        "1": 5,
+        "2": 18,
+        "3": 4,
+        "4": 3
+      }
+    },
+    "v1": {
+      "factual_correctness": {
+        "1": 8,
+        "2": 7,
+        "3": 3,
+        "4": 3,
+        "5": 9
+      },
+      "shakespearean_style": {
+        "1": 5,
+        "2": 21,
+        "3": 2,
+        "4": 2
+      }
+    },
+    "v2": {
+      "factual_correctness": {
+        "1": 4,
+        "2": 6,
+        "3": 2,
+        "4": 2,
+        "5": 16
+      },
+      "shakespearean_style": {
+        "1": 15,
+        "2": 5,
+        "3": 6,
+        "4": 4
+      }
+    },
+    "v3": {
+      "factual_correctness": {
+        "1": 4,
+        "2": 2,
+        "4": 6,
+        "5": 18
+      },
+      "shakespearean_style": {
+        "1": 30
+      }
+    },
+    "v4": {
+      "factual_correctness": {
+        "1": 6,
+        "2": 5,
+        "3": 3,
+        "4": 2,
+        "5": 14
+      },
+      "shakespearean_style": {
+        "1": 10,
+        "2": 5,
+        "3": 8,
+        "4": 6,
+        "5": 1
+      }
+    }
+  }
+}
