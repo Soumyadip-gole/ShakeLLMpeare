@@ -1,6 +1,6 @@
 # ShakeLLMpeare
 
-ShakeLLMpeare is my experiment to turn **Qwen3-4B-Instruct-2507** into a model that answers modern questions in language inspired by Shakespeare. I wanted to see whether fine-tuning could teach the model that voice while keeping its answers useful and factually correct. [Qwen3-4B-Instruct-2507 on Hugging Face](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
+ShakeLLMpeare is my experiment to turn **Qwen3-4B-Instruct-2507** into a model that answers questions in language inspired by Shakespeare. I wanted to see whether fine-tuning could teach the model that voice while keeping its answers useful and factually correct. [Qwen3-4B-Instruct-2507 on Hugging Face](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
 
 I started with mostly instruction–answer pairs that showed how to answer modern questions in Shakespearean English. Later, I tried training on Shakespeare’s original works to give the model more exposure to his vocabulary, syntax, and cadence. I saved an adapter at the end of that stage, then continued training it on Shakespearean Q&A. This gave me a way to compare prompting, Q&A fine-tuning, training on the original works, and the two-stage approach.
 
