@@ -4,6 +4,10 @@ ShakeLLMpeare is my experiment to turn **Qwen3-4B-Instruct-2507** into a model t
 
 I started with mostly instruction–answer pairs that showed how to answer modern questions in Shakespearean English. Later, I tried training on Shakespeare’s original works to give the model more exposure to his vocabulary, syntax, and cadence. I saved an adapter at the end of that stage, then continued training it on Shakespearean Q&A. This gave me a way to compare prompting, Q&A fine-tuning, training on the original works, and the two-stage approach.
 
+Daniel Voigt Godoy’s tutorial was my starting point for this project. It helped me understand how to load a quantized model, set up LoRA adapters, and fine-tune on a chat dataset. [Fine-Tuning Your First Large Language Model (LLM) with PyTorch and Hugging Face](https://huggingface.co/blog/dvgodoy/fine-tuning-llm-hugging-face)
+
+The training dataset and all four LoRA adapters are published on Hugging Face. [Shakespearean Q&A dataset](https://huggingface.co/datasets/Soumyadip22/Shakespearean-QA) · [ShakeLLMpeare model and adapters](https://huggingface.co/Soumyadip22/ShakeLLMpeare-Qwen3-4B)
+
 ## Training and inference setup
 
 I completed my first fine-tuning run on **Google Colab**. I hit my usage limit soon after that run and switched to **Kaggle**. In my experience, Kaggle’s free GPU allocation fit the remaining work better, especially once I could use **two  T4 GPUs** for the original-works experiment. [Colab resource limits](https://research.google.com/colaboratory/faq.html#resource-limits) · [Kaggle notebook accelerators](https://www.kaggle.com/docs/notebooks)
@@ -51,6 +55,10 @@ All six sets answered the same **30 questions**. The baseline uses the original 
 | Fine-tuned v2 | Revised Shakespearean Q&A fine-tuning | [Answers](results/finetuned-model-v2-answers.txt) | 3.67 | 1.97 |
 | Fine-tuned v3 | Continued training on Shakespeare’s original works | [Answers](results/finetuned-model-v3-answers.txt) | **4.07** | 1.00 |
 | Fine-tuned v4 | Original-works adapter continued on Shakespearean Q&A | [Answers](results/finetuned-model-v4-answers.txt) | 3.43 | **2.43** |
+
+### Answer length
+
+I noticed that the versions trained on Q&A gave much shorter answers. Across the same 30 questions, the median answer was **37 words for v1** and **25 words for both v2 and v4**. The baseline, prompted model, and Shakespeare-only v3 tended to give longer explanations, with medians of **272**, **241**, and **255.5** words, respectively. These counts use whitespace-separated words in the saved answers, and the medians describe these runs.
 
 ### How the answers were scored
 
