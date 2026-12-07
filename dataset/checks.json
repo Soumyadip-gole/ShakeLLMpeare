@@ -1,7 +1,7 @@
 {
-  "training_rows": 5700,
+  "training_rows": 5892,
   "original_rows": 5000,
-  "added_rows": 700,
+  "added_rows": 892,
   "added_categories": {
     "anatomy_health": 6,
     "animals_plants": 4,
@@ -16,7 +16,7 @@
     "economics_finance": 6,
     "environmental_science": 6,
     "everyday_phenomena": 6,
-    "general_qa": 229,
+    "general_qa": 425,
     "geography": 6,
     "information_extraction": 17,
     "instruction_following": 4,
@@ -28,13 +28,13 @@
     "philosophy_psychology": 6,
     "physics": 7,
     "politics_governance": 6,
-    "reading_comprehension": 5,
+    "reading_comprehension": 1,
     "reasoning": 6,
     "summarization": 30,
     "world_history": 6
   },
-  "distinct_three_word_openings": 456,
-  "all_sha256": "9e3b4174093966bfe4dff20d973b058463c25070ae3430f4431f84b26ee8ee56",
+  "distinct_three_word_openings": 3718,
+  "all_sha256": "edc5afb81f0a90383c06adf2e494e66d851805537f28e250214e79b01efb51c7",
   "base_checks": {
     "rows": 5000,
     "sources": {
@@ -91,5 +91,51 @@
       "squad-train.json": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955"
     }
   },
-  "audit": "audit.json"
+  "audit": "audit.json",
+  "categories": {
+    "anatomy_health": 6,
+    "animals_plants": 4,
+    "astronomy": 6,
+    "biology": 7,
+    "brainstorming": 81,
+    "chemistry": 6,
+    "classification": 37,
+    "closed_qa": 30,
+    "computer_science": 6,
+    "creative_writing": 59,
+    "economics_finance": 6,
+    "environmental_science": 6,
+    "everyday_phenomena": 6,
+    "general_qa": 1833,
+    "geography": 6,
+    "information_extraction": 17,
+    "instruction_following": 4,
+    "inventions_discoveries": 3,
+    "literature_art_culture": 6,
+    "logic": 1,
+    "mathematics": 6,
+    "open_qa": 147,
+    "philosophy_psychology": 6,
+    "physics": 7,
+    "politics_governance": 6,
+    "python": 448,
+    "reading_comprehension": 1000,
+    "reasoning": 6,
+    "summarization": 30,
+    "worked_math": 2100,
+    "world_history": 6
+  },
+  "qa_rebalance": {
+    "reading_comprehension_before": 2407,
+    "reading_comprehension_after": 1000,
+    "rows_replaced_with_standalone_qa": 1407,
+    "source_grounded_rewrites": 789,
+    "newly_authored_examples": 618,
+    "stock_passage_opening_before": 910,
+    "stock_passage_opening_after": 0,
+    "unique_replacement_questions": 1407,
+    "median_replacement_answer_words": 16,
+    "exact_benchmark_question_matches": 0,
+    "retained_rows_request_evidence": 1000
+  }
 }

@@ -1,19 +1,20 @@
 # ShakeLLMpeare training collection
 
-The audit in audit.json covers the 5,500-record collection as it stood when that audit ran; it does not fact-check later additions. The collection now contains 5,700 records. GSM8K modern solutions omit calculator markup, with the calculations and final answers preserved. Some Dolly training answers correct errors in the source; the original_output field retains the upstream text for comparison. Only instruction and output are used as the training conversation.
+`all.jsonl` contains 5,892 examples. The training notebook reads `all.jsonl` and maps `instruction` to the user message and `output` to the assistant message. `original_output` preserves a modern answer or the original short answer from the source, and `category` identifies the task. Keep `questions.json` separate for evaluation.
 
-The notebook trains on **balanced.jsonl**, a shuffled 320-example pilot with 224 standalone Q&A, 32 math, 32 Python, and 32 passage questions. Ten standalone examples are newly authored. Passage answers include the requested supporting sentence. The inherited examples retain the source credits below.
+The current collection has 1,000 reading-comprehension examples. Each contains a passage and explicitly requests evidence from it. The rebalance replaced 1,407 passage examples with standalone `general_qa` examples. It removed all 910 passage answers that opened with “The answer, as the passage hath it” and prioritized the other recurring evidence frames when selecting replacements. The total row count stayed fixed.
 
-**all.jsonl** contains 5,700 examples. Map **instruction** to the user message and **output** to the assistant message. The other fields preserve the modern answer and its category. Keep the project's 32-question benchmark for evaluation.
+Of the replacements, 789 recast source facts as standalone questions and direct answers. The remaining 618 are independently written questions and scenario variants. The new writing draws on Shakespeare’s clause order, cadence, and verb forms, using *The Tempest* and *Macbeth* as style references. Standalone answers state the fact or explain the reasoning without citing a passage.
 
-Rows 5,001–5,500 are additional Shakespearean instruction answers from NOLA-AI Shakespeare Dolly, paired with matching modern responses and categories from Databricks Dolly. These were selected for a stronger voice using stylistic vocabulary, preserved source details, and variety of opening phrases. Distinct vocabulary is an imperfect measure of register. Some answers are ornate or grammatically uneven. Source comparisons and spot checks do not establish independent factual accuracy for every answer. Later additions follow these rows and are not covered by that source audit.
+`audit.json` describes the historical 5,500-record snapshot before the rebalance and later additions. Its line references and findings apply to that snapshot. The new records were screened for schema, repeated passage framing, and overlap with the benchmark. Factual review covered a sample. GSM8K modern solutions omit calculator markup and preserve the calculations and final answers.
 
 ## Credits
 
 - [NOLA-AI Shakespeare Dolly](https://huggingface.co/datasets/nola-ai/shakespeare-dolly/tree/90490da0ea93f9fc330f65e8e3557a52b0325cdb) and [Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k/tree/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a), CC BY-SA 3.0. Selected, paired, and cleaned. Includes the original 50 pilot examples and the 500 additions. The source index for each added row gives the zero-based CSV data record at the linked NOLA-AI revision.
-- [Stanford SQuAD 1.1](https://rajpurkar.github.io/SQuAD-explorer/), by Rajpurkar et al., using Wikipedia passages, CC BY-SA 4.0. Adapted 2,402 reading questions with quoted evidence.
+- [Stanford SQuAD 1.1](https://rajpurkar.github.io/SQuAD-explorer/), by Rajpurkar et al., using Wikipedia passages, CC BY-SA 4.0. Source for the retained reading questions and the standalone rewrites identified in `source-index.jsonl`.
 - [OpenAI GSM8K](https://github.com/openai/grade-school-math), by Cobbe et al., MIT. Adapted 2,100 worked math answers. See GSM8K-LICENSE.txt.
 - 448 project-authored Python questions covering six expression types.
-- 100 project-authored general-knowledge examples added after the source audit. Their questions are 70% modern English and 30% Shakespearean English; all answers use Shakespearean English.
+- Project-authored general-knowledge and standalone scenario questions.
+- Shakespeare style references. [The Tempest](https://www.gutenberg.org/cache/epub/1801/pg1801.html) and [Macbeth](https://www.folger.edu/explore/shakespeares-works/macbeth/read/).
 
-checks.json records the current counts and training-file hash. Its base_checks section and assemble.py describe the earlier 5,000-row build. source-index.jsonl traces source-derived rows to their origins. The old 4,000/500/500 partitions were confirmed to contain exactly the original 5,000 rows before retirement.
+`checks.json` records current counts, the rebalance, and the training-file hash. Its `base_checks` section and `assemble.py` describe the earlier 5,000-row build. In `source-index.jsonl`, a `SQuAD-derived standalone Q&A` entry preserves the original SQuAD question ID, and `standalone-qa-rebalance` identifies new project-authored material.
