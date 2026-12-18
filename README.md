@@ -4,7 +4,7 @@ Fine-tuning Qwen3-4B to speak Shakespearean English.
 
 [Live Demo](https://huggingface.co/spaces/Soumyadip22/ShakeLLMpeare) · [Dataset](https://huggingface.co/datasets/Soumyadip22/Shakespearean-QA) · [Model & Adapters](https://huggingface.co/Soumyadip22/ShakeLLMpeare-Qwen3-4B)
 
-> Try the live demo for yourself. Its responses may differ from the saved benchmark examples below.
+> Try the live demo for yourself. You may find the responses better than the saved examples below.
 
 ## Overview
 
