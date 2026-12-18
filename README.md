@@ -13,6 +13,7 @@ ShakeLLMpeare is my experiment to turn [**Qwen3-4B-Instruct-2507**](https://hugg
 I started with mostly instruction–answer pairs that showed how to answer modern questions in Shakespearean English. Later, I tried training on Shakespeare’s original works to give the model more exposure to his vocabulary, syntax, and cadence. I saved an adapter at the end of that stage, then continued training it on Shakespearean Q&A. This gave me a way to compare prompting, Q&A fine-tuning, training on the original works, and the two-stage approach.
 
 Daniel Voigt Godoy’s tutorial, [Fine-Tuning Your First Large Language Model (LLM) with PyTorch and Hugging Face](https://huggingface.co/blog/dvgodoy/fine-tuning-llm-hugging-face), was my starting point for this project. It helped me understand how to load a quantized model, set up LoRA adapters, and fine-tune on a chat dataset.
+Daniel Voigt Godoy’s tutorial, [Fine-Tuning Your First Large Language Model (LLM) with PyTorch and Hugging Face](https://huggingface.co/blog/dvgodoy/fine-tuning-llm-hugging-face), was my starting point for this project. It helped me understand how to load a quantized model, set up LoRA adapters, and fine-tune on a chat dataset.
 
 The training dataset and all six LoRA adapters are publicly available on Hugging Face through the links above.
 
